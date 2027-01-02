@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<!-- nothing may be loaded from or sent to the internet -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; form-action 'none'">
+<title>Company supply chain report</title>
+<style>{{STYLE}}
+[hidden]{display:none!important}
+#start h1{margin-bottom:10px}
+#drop{display:block;border:2px dashed var(--axis);border-radius:10px;padding:36px 20px;text-align:center;margin-top:24px;background:var(--surface);cursor:pointer}
+#drop.over,#drop:hover{border-color:var(--series-1)}#drop:focus-within{outline:3px solid var(--series-1);outline-offset:2px}
+#drop b{display:block;font-size:19px}#file{position:absolute;opacity:0;width:1px;height:1px}
+button,select,input[type=search]{font:inherit;color:var(--ink);background:var(--surface);border:1px solid var(--axis);border-radius:8px;padding:9px 16px;min-height:42px}
+button{cursor:pointer}button:hover{border-color:var(--ink-2)}button.main{background:#1b64be;border-color:#1b64be;color:#fff}
+button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid var(--series-1);outline-offset:2px}
+.row{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-top:16px}
+#search{width:100%;margin-top:14px}#list{list-style:none;margin:10px 0 0;padding:0;max-height:420px;overflow-y:auto}#list li+li{margin-top:0}
+#list button{display:flex;justify-content:space-between;gap:16px;width:100%;border:0;border-bottom:1px solid var(--grid);border-radius:0;text-align:left;padding:11px 8px}
+#list button:hover{background:var(--page)}#list span:first-child{overflow-wrap:anywhere}#list .soft{white-space:nowrap}
+#actions{margin:0 0 28px}
+#problem{border-left:4px solid #dc3c3d}
+#fields{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px;margin-top:14px}#fields label{font-size:14px}#fields select{display:block;width:100%;margin-top:4px}
+@media print{.screen{display:none!important}main{padding-top:0}}
+</style>
+</head>
+<body>
+<main>
+<div class="screen">
+  <div id="start">
+    <h1>Company supply chain report</h1>
+    <p>Choose a shipment file to see who supplies a company, by which route, and what changed recently.</p>
+    <label id="drop"><input type="file" id="file" accept=".xlsx,.xlsm,.csv,.tsv,.txt"><b>Choose a shipment file</b>
+      <span class="soft">or drop it here. Excel (.xlsx) or CSV, for example from ImportYeti or Volza.</span></label>
+    <div class="row"><button id="sample" type="button">Try it with made-up data</button>
+      <span class="soft">Your file stays on this computer. This page cannot send it anywhere.</span></div>
+  </div>
+  <p id="busy" role="status" style="margin-top:20px" hidden>Reading the file…</p>
+  <section id="problem" role="alert" hidden><h2>This file needs a check</h2><p id="message"></p>
+    <div class="row" id="dates" hidden><button type="button" data-first="1">03/04 means 3 April</button><button type="button" data-first="0">03/04 means March 4</button></div></section>
+  <section id="columns" hidden><h2>Match the columns</h2><p class="soft">Pick the column in your file that holds each item. Only the date and supplier are required.</p>
+    <div id="fields"></div><div class="row"><button class="main" id="apply" type="button">Use these columns</button></div></section>
+  <section id="choose" hidden><h2>Choose a company</h2><p class="soft" id="summary"></p>
+    <input type="search" id="search" placeholder="Type part of a company name" aria-label="Search companies"><ul id="list"></ul><p class="soft" id="more" style="margin-top:10px"></p>
+    <div class="row"><button id="fix" type="button">Check the columns</button></div></section>
+  <div class="row" id="actions" hidden><button id="back" type="button">Choose another company</button><button id="again" type="button">Choose another file</button>
+    <button id="save" type="button">Save report</button><button class="main" id="print" type="button">Print or save as PDF</button></div>
+</div>
+<div id="report"></div>
+</main>
+<div id="tip" role="status"></div>
+<script type="text/plain" id="sample-data">{{SAMPLE}}</script>
+<script>{{REPORT}}</script>
+<script>{{APP}}</script>
+</body>
+</html>

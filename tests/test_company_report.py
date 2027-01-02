@@ -147,6 +147,12 @@ class MessyFiles(Base):
         self.assertIsNone(self.ask(two, company="Acme")["suppliers"][0]["value_per_weight_unit"])
         self.assertIn("several currencies", self.error(two, company="Acme", measure="value"))
 
+    def test_unnamed_product_is_not_a_finding(self):
+        rows = [[*r, ""] for r in self.rows(weight=100, stop=366) + self.rows(weight=900, start=360)]
+        answer = self.ask(self.write([HEAD + ["Product Description"], *rows]), company="Acme")
+        self.assertGreater(answer["products"][0]["growth_percent"], 100)
+        self.assertFalse(any("buying more" in f["finding"] for f in answer["findings"]))
+
     def test_page_escapes_file_contents(self):
         bad = '<script>alert(1)</script>"><img src=x>'
         html = Path(self.ask(self.write([HEAD, ["2026-01-02", bad, bad, bad, 5]]), company="script alert 1 script img src x")

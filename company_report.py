@@ -308,7 +308,8 @@ class _Analysis:
             out.append({"finding": f"They rely on one supplier, {named[0]['supplier']}",
                         "evidence": f"It supplied {named[0]['share_now']:.0f}% in the {self.period}.",
                         "action": "Offer yourself as a backup supplier to lower their risk."})
-        growing = [p for p in products if (p["growth_percent"] or 0) >= 25 and p["share_now"] >= SHIFT]
+        growing = [p for p in products if (p["growth_percent"] or 0) >= 25 and p["share_now"] >= SHIFT
+                   and (p["product"] or p["hs_code"])]
         for p in sorted(growing, key=lambda p: -p["growth_percent"])[:2]:
             out.append({"finding": f"They are buying more {(p['product'] or 'HS ' + str(p['hs_code'])).lower()[:60]}",
                         "evidence": f"Up {p['growth_percent']}% on the {self.before}, now {p['share_now']:.0f}% of imports.",

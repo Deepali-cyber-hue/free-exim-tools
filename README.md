@@ -49,6 +49,17 @@ Every answer has `ok`. If it is `false`, `error` says why, and nothing was check
 
 ## Company supply chain report
 
+### Without installing anything
+
+1. Download [company-report.html](company-report.html) (open it on GitHub, then use the download button) and double-click it.
+2. Choose a shipment file (`.xlsx` or `.csv`), then a company.
+3. Read, save or print the report.
+
+It works offline in an up-to-date browser, and the page is blocked from sending your file anywhere. To change the page, edit
+`web/` and run `python3 build_page.py`.
+
+### From a terminal or an agent
+
 Give it a shipment file (`.xlsx` or `.csv`) that you got from a service such as Volza or ImportYeti. Try the made-up sample:
 
 ```bash
@@ -90,6 +101,12 @@ python3 tests/test_offline.py
 
 ```bash
 python3 tests/test_company_report.py
+```
+
+Checks that the browser page and the Python tool give the same reports (needs Node):
+
+```bash
+python3 tests/test_web_page.py
 ```
 
 ```bash
