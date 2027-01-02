@@ -22,7 +22,7 @@ def handle(message):
         result = {}
     elif method == "tools/list":
         result = {"tools": [{"name": t["name"], "description": t["description"], "inputSchema": t["input_schema"],
-                             "annotations": {"readOnlyHint": True}} for t in TOOLS]}
+                             "annotations": {"readOnlyHint": t["name"] != "company_report"}} for t in TOOLS]}
     elif method == "tools/call":
         try:
             answer = call_tool(params.get("name"), params.get("arguments"))

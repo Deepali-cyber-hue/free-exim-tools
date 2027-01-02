@@ -10,6 +10,7 @@ official government and UN sources. No API key and no packages to install: just 
 | `tariff_notices` | Have US tariff rules changed for this product? | US Federal Register |
 | `screen_party` | Is this company on a US sanctions or export-control list? | US Consolidated Screening List |
 | `canadian_importers` | Which Canadian companies import this product, from which country? | Canadian Importers Database, 2024 |
+| `company_report` | Who supplies this company, by which route, and what changed? | Your own shipment file |
 
 ## Set up
 
@@ -46,9 +47,25 @@ call_tool("market_size", {"hs_code": "7325", "partner": "India"})
 
 Every answer has `ok`. If it is `false`, `error` says why, and nothing was checked.
 
+## Company supply chain report
+
+Give it a shipment file (`.xlsx` or `.csv`) that you got from a service such as Volza or ImportYeti. Try the made-up sample:
+
+```bash
+python3 trade_tools.py company_report file=sample/shipments_sample.csv company="Demo Pumps"
+```
+
+It saves a web page in `reports/` with the company's suppliers, countries, routes, products, recent changes, sales openings and
+possible partners. Leave out `company` to list the importers in the file.
+
+- **Needed columns:** a date and the supplier. Importer, supplier country, product, HS code, weight and ports make it better.
+- **Other column names:** if a column is not recognised, add for example `columns="date=ETA; supplier=Shipper Name"`.
+- **Best file:** 24 months, and more than one importer, so that it can suggest other buyers and partners.
+- Files and reports stay on your computer and are left out of Git. If an agent runs the tool, the agent sees the results.
+
 ## What it cannot do
 
-- **No company shipment records.** It cannot tell you who a US company buys from, or how much. That needs a paid source.
+- **No company shipment records included.** To see who a US company buys from, bring a shipment file from a paid source.
 - **`us_duty` gives the base rate only.** Section 232, Section 301, country tariffs and antidumping duties are extra.
   Product searches match words, so treat them as suggestions, not a classification.
 - **`screen_party` compares names only.** Expect some false alarms. A person must review matches, and "no match" is not a legal
@@ -69,6 +86,10 @@ This is information for research, not legal, customs or tax advice.
 
 ```bash
 python3 tests/test_offline.py
+```
+
+```bash
+python3 tests/test_company_report.py
 ```
 
 ```bash
